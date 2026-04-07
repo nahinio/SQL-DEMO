@@ -1,7 +1,4 @@
-# Google Gemini - SQL Master Cheatsheet
-
-A comprehensive, visually clean reference for **Data Definition Language (DDL)**, **Data Manipulation Language (DML)**, and **Data Retrieval queries** in MySQL.
-
+# SQL Cheatsheet
 ---
 
 ## I. Data Definition Language (DDL)
@@ -203,6 +200,4 @@ SELECT AVG(salary), SUM(salary) FROM employee;
 ```
 
 ---
-
-**Designed for readability, quick reference, and exam/lab use.**
 
