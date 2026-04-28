@@ -1,5 +1,8 @@
 # SQL Cheatsheet
 
+> Runnable examples: [`everything.sql`](./everything.sql)
+> JOIN practice (19 questions + answers): [`Join-Practice/join-practice.md`](./Join-Practice/join-practice.md)
+
 ---
 
 ## I. Data Definition Language (DDL)
