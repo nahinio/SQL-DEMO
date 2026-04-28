@@ -1,9 +1,13 @@
+<<<<<<< HEAD
 # 🗄️ SQL Master Cheatsheet
 
 A comprehensive, visually clean reference for **DDL**, **DML**, **Data Retrieval**, **GROUP BY / HAVING**, **Subqueries**, and **JOINs** in MySQL.
 
 > 📄 All runnable examples are collected in [`everything.sql`](./everything.sql) — open it to practice every query shown here.
 
+=======
+# SQL Cheatsheet
+>>>>>>> f4662b0d7a9f663f7988cc561d2a1f19f1b8861f
 ---
 
 ## I. Data Definition Language (DDL)
@@ -260,6 +264,7 @@ SELECT AVG(salary), SUM(salary) FROM employee;
 
 ---
 
+<<<<<<< HEAD
 ## IV. GROUP BY — Grouping Rows
 
 `GROUP BY` collapses many rows into one summary row **per unique value** of the grouped column(s).  
@@ -776,3 +781,5 @@ SQL processes clauses in this order — critical for understanding WHERE vs HAVI
 ---
 
 *End of SQL Master Cheatsheet — see [`everything.sql`](./everything.sql) for all runnable examples.*
+=======
+>>>>>>> f4662b0d7a9f663f7988cc561d2a1f19f1b8861f
