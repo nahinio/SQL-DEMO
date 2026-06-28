@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Programming Final &mdash; Solved</title>
+<style>
+  :root{ --ink:#121212; --ink-soft:#3a3a3a; --muted:#737373; --line:#e6e6e6;
+    --paper:#ffffff; --code-bg:#f6f6f4; --code-ink:#1b1b1b; --quote:#fafafa; }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .page{ display:grid; grid-template-columns:240px minmax(0,780px); gap:56px;
+    justify-content:center; max-width:1140px; margin:0 auto; padding:60px 28px 120px; }
+
+  nav.toc{ position:sticky; top:36px; align-self:start; font-size:13px; line-height:1.5;
+    max-height:calc(100vh - 64px); overflow-y:auto; padding-right:8px; }
+  nav.toc::-webkit-scrollbar{ width:8px; }
+  nav.toc::-webkit-scrollbar-thumb{ background:#e0e0e0; border-radius:8px; }
+  nav.toc .brand{ font-family:Georgia,"Times New Roman",serif; font-size:18px; font-weight:700;
+    letter-spacing:-.01em; margin-bottom:16px; border-bottom:2px solid var(--ink); padding-bottom:12px; }
+  nav.toc .toc-group{ font-family:Georgia,serif; font-size:12px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--ink); font-weight:700; margin:22px 0 8px; }
+  nav.toc .toc-group:first-of-type{ margin-top:2px; }
+  nav.toc ol{ list-style:none; margin:0; padding:0; counter-reset:t; }
+  nav.toc li{ counter-increment:t; margin:0 0 7px; }
+  nav.toc a{ color:var(--muted); text-decoration:none; display:flex; gap:9px; transition:color .15s; }
+  nav.toc a::before{ content:counter(t); color:#c2c2c2; font-variant-numeric:tabular-nums; min-width:14px; }
+  nav.toc a:hover{ color:var(--ink); }
+  nav.toc a.active{ color:var(--ink); font-weight:600; }
+  nav.toc a.active::before{ color:var(--ink); }
+
+  main{ min-width:0; }
+  header.lead{ margin-bottom:48px; }
+  .eyebrow{ font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin:0 0 14px; }
+  h1{ font-family:Georgia,"Times New Roman",serif; font-size:42px; line-height:1.1; font-weight:700;
+    letter-spacing:-.02em; margin:0 0 16px; }
+  header.lead p{ color:var(--ink-soft); font-size:17px; margin:0; max-width:62ch; }
+
+  section{ margin:0 0 64px; scroll-margin-top:24px; }
+  section .num{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+    margin:0 0 6px; font-variant-numeric:tabular-nums; }
+  h2{ font-family:Georgia,"Times New Roman",serif; font-size:26px; line-height:1.2; font-weight:700;
+    letter-spacing:-.01em; margin:0 0 4px; }
+  .tag{ display:inline-block; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    font-weight:700; color:#fff; background:var(--ink); padding:3px 9px; border-radius:20px;
+    margin:0 0 16px; }
+  h3{ font-size:13px; font-weight:700; letter-spacing:.02em; text-transform:uppercase; color:var(--muted);
+    margin:26px 0 8px; }
+  p{ margin:0 0 12px; }
+  .question{ border:1px solid var(--line); border-left:3px solid var(--ink); border-radius:8px;
+    background:var(--quote); padding:16px 18px; margin:0 0 8px; color:var(--ink-soft); font-size:15px; }
+  .question p:last-child{ margin-bottom:0; }
+  .question ul{ margin:6px 0 0; padding-left:20px; }
+  .question li{ margin:0 0 4px; }
+  .filelabel{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; color:var(--muted); margin:0 0 6px; }
+  pre{ background:var(--code-bg); border:1px solid var(--line); border-left:3px solid var(--ink);
+    border-radius:7px; padding:15px 18px; overflow-x:auto; margin:0 0 16px; }
+  pre code{ font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:13px;
+    line-height:1.6; white-space:pre; color:var(--code-ink); }
+  .io{ overflow-x:auto; margin:8px 0 0; }
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  th{ text-align:left; border-bottom:2px solid var(--ink); padding:7px 12px 7px 0; font-weight:700; white-space:nowrap; }
+  td{ border-bottom:1px solid var(--line); padding:7px 12px 7px 0; vertical-align:top; color:var(--ink-soft); }
+  footer.end{ border-top:1px solid var(--line); padding-top:18px; color:var(--muted); font-size:13px; }
+
+  @media (max-width:980px){
+    .page{ grid-template-columns:1fr; gap:0; padding:36px 20px 80px; }
+    nav.toc{ position:static; max-height:none; margin-bottom:36px; border:1px solid var(--line);
+      border-radius:8px; padding:16px; }
+    h1{ font-size:32px; }
+  }
+  @media print{ nav.toc{ display:none; } .page{ grid-template-columns:1fr; padding:0; }
+    pre{ white-space:pre-wrap; } section{ break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="toc">
+    <div class="brand">Web Final<br>Solutions</div>
+    <p class="toc-group">Summer 2024</p>
+    <ol>
+      <li><a href="#s24q1">Question 1 · Electricity bill calculator</a></li>
+      <li><a href="#s24q2">Question 2 · Average speed of a trip</a></li>
+      <li><a href="#s24q3">Question 3 · Password strength checker</a></li>
+      <li><a href="#s24q4">Question 4 · Sales analysis (January 2024)</a></li>
+    </ol>
+    <p class="toc-group">Fall 2024</p>
+    <ol>
+      <li><a href="#f24q1">Question 1 · Number guessing game</a></li>
+      <li><a href="#f24q2">Question 2 · Pizza party</a></li>
+      <li><a href="#f24q3">Question 3 · Student grades (student_final)</a></li>
+    </ol>
+    <p class="toc-group">Spring 2025</p>
+    <ol>
+      <li><a href="#sp25q1">Question 1 · Password strength (scoring)</a></li>
+      <li><a href="#sp25q2">Question 2 · Tech Fest venue booking</a></li>
+      <li><a href="#sp25q3">Question 3 · Employees (employee_final)</a></li>
+    </ol>
+    <p class="toc-group">Summer 2025</p>
+    <ol>
+      <li><a href="#su25q1">Question 1 · Daily calorie tracker</a></li>
+      <li><a href="#su25q2">Question 2 · Movie night screens</a></li>
+      <li><a href="#su25q3">Question 3 · Sales data (sundarban)</a></li>
+    </ol>
+    <p class="toc-group">Fall 2025</p>
+    <ol>
+      <li><a href="#fa25q1">Question 1 · Best two CT marks</a></li>
+      <li><a href="#fa25q2">Question 2 · Event-planning sales</a></li>
+      <li><a href="#fa25q3">Question 3 · Library loans (book_loans)</a></li>
+    </ol>
+  </nav>
+  <main>
+    <header class="lead">
+      <p class="eyebrow">CSE 4165 &middot; solved in my style</p>
+      <h1>Web Programming finals, solved</h1>
+      <p>Every question from the five exams, each shown with the original statement and a solution written the way I code: separate index files and scripts, inline onclick handlers, Number().value reads, .innerText output, PHP forms posting to themselves, and object-oriented mysqli. Use the index to jump to any question.</p>
+    </header>
+
+    <section id="s24q1">
+      <p class="num">Summer 2024 · Question 1</p>
+      <h2>Electricity bill calculator</h2>
+      <span class="tag">JavaScript</span>
+      <div class="question">
+      <p>Calculate the electricity bill using location-specific rates. For Dhaka, charge 7.5 taka per unit in urban areas and 6.5 taka in rural areas. Chattogram rates are 7.0 taka (urban) and 6.0 taka (rural). Other locations use 6.5 taka (urban) and 5.5 taka (rural). Apply a surcharge to the total bill: no surcharge for bills under 500 taka, 5% for bills between 500-1000 taka, and 10% for bills over 1000 taka. Display the final amount, including surcharge, in an alert box, rounded to two decimal places. Implement input validation to ensure a location is selected, an area type (Urban or Rural) is chosen (can't select both), and the "Unit Consumed" field contains a positive number. If any validation fails, display an appropriate error message to the user.</p>
+      </div>
+      <h3>Solution &middot; index.html</h3>
+      <p class="filelabel">index.html</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Electricity Bill&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- location dropdown --&gt;
+    Location:
+    &lt;select id="location"&gt;
+        &lt;option value=""&gt;Select&lt;/option&gt;
+        &lt;option value="dhaka"&gt;Dhaka&lt;/option&gt;
+        &lt;option value="chattogram"&gt;Chattogram&lt;/option&gt;
+        &lt;option value="other"&gt;Other&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;!-- area: same name so only one can be picked --&gt;
+    Area:
+    &lt;input type="radio" name="area" value="urban"&gt; Urban
+    &lt;input type="radio" name="area" value="rural"&gt; Rural
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;!-- unit consumed --&gt;
+    Unit Consumed:
+    &lt;input type="number" id="unit"&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;button onclick="calculateBill()"&gt;Calculate Bill&lt;/button&gt;
+
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <h3>Solution &middot; script.js</h3>
+      <p class="filelabel">script.js</p>
+      <pre><code>function calculateBill() {
+    let location = document.getElementById("location").value;
+    let unit = Number(document.getElementById("unit").value);
+
+    // find which area radio is selected
+    let area = "";
+    let areaList = document.getElementsByName("area");
+    for (let i = 0; i &lt; areaList.length; i++) {
+        if (areaList[i].checked) {
+            area = areaList[i].value;
+        }
+    }
+
+    // input validation
+    if (location == "") {
+        alert("Please select a location.");
+        return;
+    }
+    if (area == "") {
+        alert("Please choose an area type (Urban or Rural).");
+        return;
+    }
+    if (unit &lt;= 0 || isNaN(unit)) {
+        alert("Unit Consumed must be a positive number.");
+        return;
+    }
+
+    // location-specific rate
+    let rate = 0;
+    if (location == "dhaka") {
+        if (area == "urban") {
+            rate = 7.5;
+        } else {
+            rate = 6.5;
+        }
+    } else if (location == "chattogram") {
+        if (area == "urban") {
+            rate = 7.0;
+        } else {
+            rate = 6.0;
+        }
+    } else {
+        if (area == "urban") {
+            rate = 6.5;
+        } else {
+            rate = 5.5;
+        }
+    }
+
+    let bill = unit * rate;
+
+    // surcharge on the bill
+    let surcharge = 0;
+    if (bill &gt;= 500 &amp;&amp; bill &lt;= 1000) {
+        surcharge = bill * 0.05;
+    } else if (bill &gt; 1000) {
+        surcharge = bill * 0.10;
+    }
+
+    let finalAmount = bill + surcharge;
+
+    alert("Final Bill: " + finalAmount.toFixed(2) + " taka");
+}</code></pre>
+    </section>
+
+    <section id="s24q2">
+      <p class="num">Summer 2024 · Question 2</p>
+      <h2>Average speed of a trip</h2>
+      <span class="tag">PHP</span>
+      <div class="question">
+      <p>Karim went up a hill for 18 minutes at a speed of 20 miles per hour (km/h). Then he came back down the same hill at a speed of 60 km/h. What was his average speed for the whole trip? (Hint: It was 30 mph.) Write a PHP function that calculates the average speed for a trip when given the time spent going uphill (in minutes), the speed going uphill (in km/h), and the speed going downhill (in km/h). The function will return the average speed as a whole number (integer) in km/h.</p>
+      <div class="io"><table>
+        <thead><tr><th>Sample Input</th><th>Sample Output</th></tr></thead>
+        <tbody>
+          <tr><td>calculate(18, 20, 60);</td><td>30</td></tr>
+          <tr><td>calculate(30, 8, 24);</td><td>12</td></tr>
+        </tbody>
+      </table></div>
+      </div>
+      <h3>Solution &middot; solution.php</h3>
+      <p class="filelabel">solution.php</p>
+      <pre><code>&lt;?php
+    // average speed = total distance / total time
+    function calculate($uphillMinutes, $uphillSpeed, $downhillSpeed) {
+        $timeUp = $uphillMinutes / 60;          // minutes -&gt; hours
+        $distance = $uphillSpeed * $timeUp;     // distance up (same coming down)
+
+        $timeDown = $distance / $downhillSpeed;
+
+        $totalDistance = $distance * 2;
+        $totalTime = $timeUp + $timeDown;
+
+        $averageSpeed = $totalDistance / $totalTime;
+
+        return (int)round($averageSpeed);       // whole number
+    }
+
+    echo calculate(18, 20, 60) . "&lt;br&gt;";   // 30
+    echo calculate(30, 8, 24) . "&lt;br&gt;";    // 12
+?&gt;</code></pre>
+    </section>
+
+    <section id="s24q3">
+      <p class="num">Summer 2024 · Question 3</p>
+      <h2>Password strength checker</h2>
+      <span class="tag">PHP</span>
+      <div class="question">
+      <p>Write a program to check the strength of your password and display the result in your PHP file.</p>
+      <ul>
+        <li>Strong: at least 10 characters, includes at least one uppercase letter, one lowercase letter, one digit, one special character, and ends with the symbol '*'.</li>
+        <li>Medium: at least 8 characters, includes at least one uppercase letter, one lowercase letter, and one digit.</li>
+        <li>Poor: at least 6 characters and includes at least one uppercase letter.</li>
+        <li>Very Poor: anything other than the criteria mentioned above.</li>
+      </ul>
+      <div class="io"><table>
+        <thead><tr><th>Sample Input</th><th>Sample Output</th></tr></thead>
+        <tbody>
+          <tr><td>aFDF@F1ds*</td><td>Strong</td></tr>
+          <tr><td>af15f15a4f45af4asas12</td><td>Very Poor</td></tr>
+        </tbody>
+      </table></div>
+      </div>
+      <h3>Solution &middot; index.php</h3>
+      <p class="filelabel">index.php</p>
+      <pre><code>&lt;form action="" method="POST"&gt;
+    Password: &lt;input type="text" name="password"&gt;
+    &lt;button name="submit"&gt;Check&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+    if (isset($_POST['submit'])) {
+        $password = $_POST['password'];
+
+        $length = strlen($password);
+        $hasUpper = preg_match('/[A-Z]/', $password);
+        $hasLower = preg_match('/[a-z]/', $password);
+        $hasDigit = preg_match('/[0-9]/', $password);
+        $hasSpecial = preg_match('/[^A-Za-z0-9]/', $password);
+        $endsWithStar = (substr($password, -1) == '*');
+
+        if ($length &gt;= 10 &amp;&amp; $hasUpper &amp;&amp; $hasLower &amp;&amp; $hasDigit &amp;&amp; $hasSpecial &amp;&amp; $endsWithStar) {
+            echo "Strong";
+        } else if ($length &gt;= 8 &amp;&amp; $hasUpper &amp;&amp; $hasLower &amp;&amp; $hasDigit) {
+            echo "Medium";
+        } else if ($length &gt;= 6 &amp;&amp; $hasUpper) {
+            echo "Poor";
+        } else {
+            echo "Very Poor";
+        }
+    }
+?&gt;</code></pre>
+    </section>
+
+    <section id="s24q4">
+      <p class="num">Summer 2024 · Question 4</p>
+      <h2>Sales analysis (January 2024)</h2>
+      <span class="tag">PHP + MySQL</span>
+      <div class="question">
+      <p>A retail company wants a detailed sales analysis for January 2024. Using the sales table (sale_id, product_id, quantity_sold, sale_date, total_price), do the following using MySQL with the help of PHP where needed:</p>
+      <ul>
+        <li>Find the total quantity sold and the total revenue for each product.</li>
+        <li>Find the two days in January 2024 with the highest total revenue. Show the sale_date and the total revenue for each day.</li>
+        <li>Calculate the average quantity sold per product for each product_id in January 2024, but only for products that had sales on at least two different days.</li>
+      </ul>
+      </div>
+      <h3>Solution &middot; setup.sql</h3>
+      <p class="filelabel">setup.sql</p>
+      <pre><code>CREATE DATABASE IF NOT EXISTS sales_db;
+USE sales_db;
+
+CREATE TABLE sales (
+    sale_id INT PRIMARY KEY,
+    product_id INT,
+    quantity_sold INT,
+    sale_date DATE,
+    total_price DECIMAL(10,2)
+);
+
+INSERT INTO sales VALUES
+(1, 107, 5, '2024-01-01', 2500.00),
+(2, 103, 3, '2024-01-02', 900.00),
+(3, 103, 2, '2024-01-02', 60.00),
+(4, 107, 4, '2024-01-03', 80.00),
+(5, 107, 6, '2024-01-03', 90.00);</code></pre>
+      <h3>Solution &middot; solution.php</h3>
+      <p class="filelabel">solution.php</p>
+      <pre><code>&lt;?php
+    $server = "localhost";
+    $user = "root";
+    $password = "";
+    $dbname = "sales_db";
+    $port = 3306;
+
+    $conn = new mysqli($server, $user, $password, $dbname, $port);
+
+    if ($conn-&gt;connect_error) {
+        die("Connection failed: " . $conn-&gt;connect_error);
+    }
+
+    // 1) total quantity sold and total revenue for each product
+    $sql1 = "SELECT product_id,
+                    SUM(quantity_sold) AS total_quantity,
+                    SUM(total_price) AS total_revenue
+             FROM sales
+             GROUP BY product_id";
+    $result1 = $conn-&gt;query($sql1);
+    echo "1) Total quantity and revenue per product:&lt;br&gt;";
+    while ($row = $result1-&gt;fetch_assoc()) {
+        echo "Product " . $row["product_id"] . " - Quantity: " . $row["total_quantity"] . ", Revenue: " . $row["total_revenue"] . "&lt;br&gt;";
+    }
+
+    // 2) two days with the highest total revenue
+    $sql2 = "SELECT sale_date, SUM(total_price) AS day_revenue
+             FROM sales
+             WHERE sale_date BETWEEN '2024-01-01' AND '2024-01-31'
+             GROUP BY sale_date
+             ORDER BY day_revenue DESC
+             LIMIT 2";
+    $result2 = $conn-&gt;query($sql2);
+    echo "&lt;br&gt;2) Two days with the highest revenue:&lt;br&gt;";
+    while ($row = $result2-&gt;fetch_assoc()) {
+        echo $row["sale_date"] . " - Revenue: " . $row["day_revenue"] . "&lt;br&gt;";
+    }
+
+    // 3) average quantity per product, only products sold on 2+ different days
+    $sql3 = "SELECT product_id, AVG(quantity_sold) AS avg_quantity
+             FROM sales
+             WHERE sale_date BETWEEN '2024-01-01' AND '2024-01-31'
+             GROUP BY product_id
+             HAVING COUNT(DISTINCT sale_date) &gt;= 2";
+    $result3 = $conn-&gt;query($sql3);
+    echo "&lt;br&gt;3) Average quantity (products sold on 2+ days):&lt;br&gt;";
+    while ($row = $result3-&gt;fetch_assoc()) {
+        echo "Product " . $row["product_id"] . " - Avg Quantity: " . $row["avg_quantity"] . "&lt;br&gt;";
+    }
+
+    $conn-&gt;close();
+?&gt;</code></pre>
+    </section>
+
+    <section id="f24q1">
+      <p class="num">Fall 2024 · Question 1</p>
+      <h2>Number guessing game</h2>
+      <span class="tag">JavaScript</span>
+      <div class="question">
+      <p>Create a JavaScript game where a user tries to guess a secret number. index.html: a text field (input type text) for the guess and a submit button, and below it a label field to show feedback and results. script.js: (1) Generate a random secret number between 500 and 5000. (2) Take the user's guess from the input field. (3) Inside a function: compare the guess to the secret number; display "Too high!" or "Too low!"; if correct display "Correct!" and disable the input; keep track of the number of guesses; if the user runs out of guesses (after 5 attempts) display "Out of guesses!" and disable the input.</p>
+      </div>
+      <h3>Solution &middot; index.html</h3>
+      <p class="filelabel">index.html</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Guess Game&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- guess input + submit --&gt;
+    &lt;input type="text" id="guess"&gt;
+    &lt;button onclick="checkGuess()"&gt;Submit&lt;/button&gt;
+
+    &lt;!-- feedback label --&gt;
+    &lt;p id="feedback"&gt;&lt;/p&gt;
+
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <h3>Solution &middot; script.js</h3>
+      <p class="filelabel">script.js</p>
+      <pre><code>let secretNumber = Math.floor(Math.random() * (5000 - 500 + 1)) + 500;
+let guessCount = 0;
+
+function checkGuess() {
+    let guess = Number(document.getElementById("guess").value);
+    guessCount++;
+
+    if (guess == secretNumber) {
+        document.getElementById("feedback").innerText = "Correct!";
+        document.getElementById("guess").disabled = true;
+    } else if (guess &gt; secretNumber) {
+        document.getElementById("feedback").innerText = "Too high!";
+    } else {
+        document.getElementById("feedback").innerText = "Too low!";
+    }
+
+    // out of guesses after 5 wrong attempts
+    if (guessCount &gt;= 5 &amp;&amp; guess != secretNumber) {
+        document.getElementById("feedback").innerText = "Out of guesses!";
+        document.getElementById("guess").disabled = true;
+    }
+}</code></pre>
+    </section>
+
+    <section id="f24q2">
+      <p class="num">Fall 2024 · Question 2</p>
+      <h2>Pizza party</h2>
+      <span class="tag">PHP</span>
+      <div class="question">
+      <p>Write a PHP function that takes three integers: the number of students, the number of slices each student wants, and the number of slices each pizza has. Calculate the minimum number of whole pizzas needed so every student gets enough, the number of slices left over, and (if each pizza costs 1050 BDT) how much money was wasted based on the leftover slices.</p>
+      <div class="io"><table>
+        <thead><tr><th>Students</th><th>Slices/Student</th><th>Slices/Pizza</th><th>Total Pizzas</th><th>Leftover</th><th>Wasted (BDT)</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td>3</td><td>8</td><td>4</td><td>2</td><td>262.5</td></tr>
+          <tr><td>7</td><td>2</td><td>6</td><td>3</td><td>4</td><td>700</td></tr>
+          <tr><td>12</td><td>2</td><td>4</td><td>6</td><td>0</td><td>0</td></tr>
+        </tbody>
+      </table></div>
+      </div>
+      <h3>Solution &middot; index.php</h3>
+      <p class="filelabel">index.php</p>
+      <pre><code>&lt;form action="" method="POST"&gt;
+    Number of Students: &lt;input type="number" name="students"&gt;&lt;br&gt;&lt;br&gt;
+    Slices per Student: &lt;input type="number" name="slicesPerStudent"&gt;&lt;br&gt;&lt;br&gt;
+    Slices per Pizza: &lt;input type="number" name="slicesPerPizza"&gt;&lt;br&gt;&lt;br&gt;
+    &lt;button name="submit"&gt;Calculate&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+    function pizzaParty($students, $slicesPerStudent, $slicesPerPizza) {
+        $slicesNeeded = $students * $slicesPerStudent;
+        $totalPizzas = ceil($slicesNeeded / $slicesPerPizza);
+        $totalSlices = $totalPizzas * $slicesPerPizza;
+        $leftover = $totalSlices - $slicesNeeded;
+        $wastedMoney = $leftover * (1050 / $slicesPerPizza);
+
+        echo "Total Pizzas: " . $totalPizzas . "&lt;br&gt;";
+        echo "Leftover Slices: " . $leftover . "&lt;br&gt;";
+        echo "Wasted Money (BDT): " . $wastedMoney . "&lt;br&gt;";
+    }
+
+    if (isset($_POST['submit'])) {
+        $students = (int)$_POST['students'];
+        $slicesPerStudent = (int)$_POST['slicesPerStudent'];
+        $slicesPerPizza = (int)$_POST['slicesPerPizza'];
+
+        pizzaParty($students, $slicesPerStudent, $slicesPerPizza);
+    }
+?&gt;</code></pre>
+    </section>
+
+    <section id="f24q3">
+      <p class="num">Fall 2024 · Question 3</p>
+      <h2>Student grades (student_final)</h2>
+      <span class="tag">PHP + MySQL</span>
+      <div class="question">
+      <p>Create a database 'uiuweb_final' and table 'student_final' (StudentID, StudentName, CourseID, CourseTitle, Grade, LetterGrade). Now do the following:</p>
+      <ul>
+        <li>Show the total number of students who received each letter grade (A, B, C, D) across all courses.</li>
+        <li>If a student has a grade below 75 and their current letter grade is not 'D', change their letter grade to 'C'.</li>
+        <li>If a student has a grade greater than 80, add 5 bonus points to their grade, but only if the resulting grade is less than or equal to 90.</li>
+        <li>For each course, display the course titles and the number of students enrolled, sorted by the number of students (most popular first).</li>
+      </ul>
+      </div>
+      <h3>Solution &middot; setup.sql</h3>
+      <p class="filelabel">setup.sql</p>
+      <pre><code>CREATE DATABASE IF NOT EXISTS uiuweb_final;
+USE uiuweb_final;
+
+CREATE TABLE student_final (
+    StudentID INT PRIMARY KEY,
+    StudentName VARCHAR(50),
+    CourseID INT,
+    CourseTitle VARCHAR(50),
+    Grade INT,
+    LetterGrade VARCHAR(2)
+);
+
+INSERT INTO student_final VALUES
+(1, 'Karim Uddin', 101, 'Web Programming', 85, 'B'),
+(2, 'Rahim Ahmed', 101, 'Web Programming', 92, 'A'),
+(3, 'Jashim Hossain', 102, 'Project Management', 78, 'C'),
+(4, 'Jasica Ahmed', 101, 'Web Programming', 65, 'D'),
+(5, 'Faria Karim', 102, 'Project Management', 95, 'A'),
+(6, 'Niassoh Dihan', 103, 'System Analysis and Design', 80, 'B');</code></pre>
+      <h3>Solution &middot; solution.php</h3>
+      <p class="filelabel">solution.php</p>
+      <pre><code>&lt;?php
+    $server = "localhost";
+    $user = "root";
+    $password = "";
+    $dbname = "uiuweb_final";
+    $port = 3306;
+
+    $conn = new mysqli($server, $user, $password, $dbname, $port);
+
+    if ($conn-&gt;connect_error) {
+        die("Connection failed: " . $conn-&gt;connect_error);
+    }
+
+    // 1) number of students per letter grade
+    $sql1 = "SELECT LetterGrade, COUNT(*) AS total
+             FROM student_final
+             GROUP BY LetterGrade";
+    $result1 = $conn-&gt;query($sql1);
+    echo "1) Students per letter grade:&lt;br&gt;";
+    while ($row = $result1-&gt;fetch_assoc()) {
+        echo $row["LetterGrade"] . " - " . $row["total"] . "&lt;br&gt;";
+    }
+
+    // 2) grade below 75 and grade not D -&gt; set letter grade to C
+    $sql2 = "UPDATE student_final
+             SET LetterGrade = 'C'
+             WHERE Grade &lt; 75 AND LetterGrade != 'D'";
+    if ($conn-&gt;query($sql2) === TRUE) {
+        echo "&lt;br&gt;2) Letter grades updated to C.&lt;br&gt;";
+    } else {
+        echo "Error: " . $conn-&gt;error;
+    }
+
+    // 3) grade &gt; 80 -&gt; add 5 bonus, only if result stays &lt;= 90
+    $sql3 = "UPDATE student_final
+             SET Grade = Grade + 5
+             WHERE Grade &gt; 80 AND Grade + 5 &lt;= 90";
+    if ($conn-&gt;query($sql3) === TRUE) {
+        echo "3) Bonus points added.&lt;br&gt;";
+    } else {
+        echo "Error: " . $conn-&gt;error;
+    }
+
+    // 4) students enrolled per course, most popular first
+    $sql4 = "SELECT CourseTitle, COUNT(*) AS num_students
+             FROM student_final
+             GROUP BY CourseTitle
+             ORDER BY num_students DESC";
+    $result4 = $conn-&gt;query($sql4);
+    echo "&lt;br&gt;4) Students per course (most popular first):&lt;br&gt;";
+    while ($row = $result4-&gt;fetch_assoc()) {
+        echo $row["CourseTitle"] . " - " . $row["num_students"] . "&lt;br&gt;";
+    }
+
+    $conn-&gt;close();
+?&gt;</code></pre>
+    </section>
+
+    <section id="sp25q1">
+      <p class="num">Spring 2025 · Question 1</p>
+      <h2>Password strength (scoring)</h2>
+      <span class="tag">JavaScript</span>
+      <div class="question">
+      <p>Create a JavaScript application where users can test their password strength. index.html: a password input field, a "Check Strength" button, and a label to display feedback and the score. script.js: target score is 100 for a "Very Strong" password. Calculate strength:</p>
+      <ul>
+        <li>Length: +10 points for every 2 characters (minimum 6 characters required)</li>
+        <li>Uppercase letters: +15 if present</li>
+        <li>Lowercase letters: +15 if present</li>
+        <li>Numbers: +20 if present</li>
+        <li>Special characters (!@#$%^&amp;*): +25 if present</li>
+        <li>Levels: Very Weak (0-30), Weak (31-50), Medium (51-70), Strong (71-90), Very Strong (91+)</li>
+        <li>If the password reaches 100+ points, display "Perfect Password!"</li>
+        <li>Track how many attempts the user has made; if more than 8 attempts without reaching "Strong", display "Need practice!" and suggest tips.</li>
+      </ul>
+      <div class="io"><table>
+        <thead><tr><th>Sample Input</th><th>Sample Output</th></tr></thead>
+        <tbody>
+          <tr><td>abc</td><td>Very Weak</td></tr>
+          <tr><td>hello123</td><td>Weak</td></tr>
+          <tr><td>Strong@Pass</td><td>Strong</td></tr>
+          <tr><td>Perfect@Pass123</td><td>Perfect Password!</td></tr>
+        </tbody>
+      </table></div>
+      </div>
+      <h3>Solution &middot; index.html</h3>
+      <p class="filelabel">index.html</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Password Strength&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- password input + button --&gt;
+    &lt;input type="password" id="pw"&gt;
+    &lt;button onclick="checkStrength()"&gt;Check Strength&lt;/button&gt;
+
+    &lt;!-- result label --&gt;
+    &lt;p id="result"&gt;&lt;/p&gt;
+
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <h3>Solution &middot; script.js</h3>
+      <p class="filelabel">script.js</p>
+      <pre><code>let attempts = 0;
+
+function checkStrength() {
+    let password = document.getElementById("pw").value;
+    attempts++;
+
+    // minimum 6 characters required
+    if (password.length &lt; 6) {
+        document.getElementById("result").innerText = "Very Weak";
+        return;
+    }
+
+    let score = 0;
+    score = score + Math.floor(password.length / 2) * 10;   // +10 per 2 chars
+
+    if (/[A-Z]/.test(password)) {
+        score = score + 15;
+    }
+    if (/[a-z]/.test(password)) {
+        score = score + 15;
+    }
+    if (/[0-9]/.test(password)) {
+        score = score + 20;
+    }
+    if (/[!@#$%^&amp;*]/.test(password)) {
+        score = score + 25;
+    }
+
+    let level = "";
+    if (score &lt;= 30) {
+        level = "Very Weak";
+    } else if (score &lt;= 50) {
+        level = "Weak";
+    } else if (score &lt;= 70) {
+        level = "Medium";
+    } else if (score &lt;= 90) {
+        level = "Strong";
+    } else {
+        level = "Very Strong";
+    }
+
+    if (score &gt;= 100) {
+        document.getElementById("result").innerText = "Perfect Password! (Score: " + score + ")";
+    } else {
+        document.getElementById("result").innerText = level + " (Score: " + score + ")";
+    }
+
+    // more than 8 attempts without reaching Strong
+    if (attempts &gt; 8 &amp;&amp; score &lt; 71) {
+        document.getElementById("result").innerText = "Need practice! Use upper, lower, numbers, special characters and make it longer.";
+    }
+}</code></pre>
+    </section>
+
+    <section id="sp25q2">
+      <p class="num">Spring 2025 · Question 2</p>
+      <h2>Tech Fest venue booking</h2>
+      <span class="tag">PHP</span>
+      <div class="question">
+      <p>Write a PHP function that takes three integers: the number of expected attendees, the cost per person for venue arrangement, and the maximum capacity of available venues. Calculate the minimum number of complete venues needed, how many empty seats remain after everyone is seated, and (each venue costs 15,000 BDT) how much money is wasted on empty seats.</p>
+      <div class="io"><table>
+        <thead><tr><th>Attendees</th><th>Cost/Person</th><th>Capacity</th><th>Total Venues</th><th>Empty Seats</th><th>Wasted (BDT)</th></tr></thead>
+        <tbody>
+          <tr><td>250</td><td>120</td><td>80</td><td>4</td><td>70</td><td>8,400</td></tr>
+        </tbody>
+      </table></div>
+      </div>
+      <h3>Solution &middot; index.php</h3>
+      <p class="filelabel">index.php</p>
+      <pre><code>&lt;form action="" method="POST"&gt;
+    Attendees: &lt;input type="number" name="attendees"&gt;&lt;br&gt;&lt;br&gt;
+    Cost per Person: &lt;input type="number" name="costPerPerson"&gt;&lt;br&gt;&lt;br&gt;
+    Venue Capacity: &lt;input type="number" name="venueCapacity"&gt;&lt;br&gt;&lt;br&gt;
+    &lt;button name="submit"&gt;Calculate&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+    function venueBooking($attendees, $costPerPerson, $venueCapacity) {
+        $totalVenues = ceil($attendees / $venueCapacity);
+        $totalSeats = $totalVenues * $venueCapacity;
+        $emptySeats = $totalSeats - $attendees;
+        $wastedMoney = $emptySeats * $costPerPerson;
+
+        echo "Total Venues: " . $totalVenues . "&lt;br&gt;";
+        echo "Empty Seats: " . $emptySeats . "&lt;br&gt;";
+        echo "Wasted Money (BDT): " . $wastedMoney . "&lt;br&gt;";
+    }
+
+    if (isset($_POST['submit'])) {
+        $attendees = (int)$_POST['attendees'];
+        $costPerPerson = (int)$_POST['costPerPerson'];
+        $venueCapacity = (int)$_POST['venueCapacity'];
+
+        venueBooking($attendees, $costPerPerson, $venueCapacity);
+    }
+?&gt;</code></pre>
+    </section>
+
+    <section id="sp25q3">
+      <p class="num">Spring 2025 · Question 3</p>
+      <h2>Employees (employee_final)</h2>
+      <span class="tag">PHP + MySQL</span>
+      <div class="question">
+      <p>Create a database 'uiutech_final' and table 'employee_final' (EmployeeID, EmployeeName, DepartmentID, DepartmentName, Salary, PerformanceRating). Write full code, not just SQL queries:</p>
+      <ul>
+        <li>Show the total number of employees who received each performance rating (A, B, C, D) across all departments.</li>
+        <li>If an employee has a salary below 40,000 BDT and their current performance rating is not 'D', change their performance rating to 'C'.</li>
+        <li>If an employee has a salary greater than 50,000 BDT, add a 5,000 BDT bonus, but only if the resulting salary is less than or equal to 60,000 BDT.</li>
+        <li>For each department, display the department names and the number of employees, sorted by number of employees (largest first).</li>
+      </ul>
+      </div>
+      <h3>Solution &middot; setup.sql</h3>
+      <p class="filelabel">setup.sql</p>
+      <pre><code>CREATE DATABASE IF NOT EXISTS uiutech_final;
+USE uiutech_final;
+
+CREATE TABLE employee_final (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(50),
+    DepartmentID INT,
+    DepartmentName VARCHAR(50),
+    Salary INT,
+    PerformanceRating VARCHAR(2)
+);
+
+INSERT INTO employee_final VALUES
+(1, 'Arif Rahman', 201, 'Software Development', 45000, 'B'),
+(2, 'Marium Khan', 201, 'Software Development', 52000, 'A'),
+(3, 'Sabbir Hossain', 202, 'Quality Assurance', 38000, 'C'),
+(4, 'Samira Begum', 203, 'UI/UX Design', 42000, 'B');</code></pre>
+      <h3>Solution &middot; solution.php</h3>
+      <p class="filelabel">solution.php</p>
+      <pre><code>&lt;?php
+    $server = "localhost";
+    $user = "root";
+    $password = "";
+    $dbname = "uiutech_final";
+    $port = 3306;
+
+    $conn = new mysqli($server, $user, $password, $dbname, $port);
+
+    if ($conn-&gt;connect_error) {
+        die("Connection failed: " . $conn-&gt;connect_error);
+    }
+
+    // 1) number of employees per performance rating
+    $sql1 = "SELECT PerformanceRating, COUNT(*) AS total
+             FROM employee_final
+             GROUP BY PerformanceRating";
+    $result1 = $conn-&gt;query($sql1);
+    echo "1) Employees per performance rating:&lt;br&gt;";
+    while ($row = $result1-&gt;fetch_assoc()) {
+        echo $row["PerformanceRating"] . " - " . $row["total"] . "&lt;br&gt;";
+    }
+
+    // 2) salary below 40000 and rating not D -&gt; set rating C
+    $sql2 = "UPDATE employee_final
+             SET PerformanceRating = 'C'
+             WHERE Salary &lt; 40000 AND PerformanceRating != 'D'";
+    if ($conn-&gt;query($sql2) === TRUE) {
+        echo "&lt;br&gt;2) Ratings updated to C.&lt;br&gt;";
+    } else {
+        echo "Error: " . $conn-&gt;error;
+    }
+
+    // 3) salary &gt; 50000 -&gt; add 5000, only if result stays &lt;= 60000
+    $sql3 = "UPDATE employee_final
+             SET Salary = Salary + 5000
+             WHERE Salary &gt; 50000 AND Salary + 5000 &lt;= 60000";
+    if ($conn-&gt;query($sql3) === TRUE) {
+        echo "3) Bonus added.&lt;br&gt;";
+    } else {
+        echo "Error: " . $conn-&gt;error;
+    }
+
+    // 4) employees per department, largest first
+    $sql4 = "SELECT DepartmentName, COUNT(*) AS num_employees
+             FROM employee_final
+             GROUP BY DepartmentName
+             ORDER BY num_employees DESC";
+    $result4 = $conn-&gt;query($sql4);
+    echo "&lt;br&gt;4) Employees per department (largest first):&lt;br&gt;";
+    while ($row = $result4-&gt;fetch_assoc()) {
+        echo $row["DepartmentName"] . " - " . $row["num_employees"] . "&lt;br&gt;";
+    }
+
+    $conn-&gt;close();
+?&gt;</code></pre>
+    </section>
+
+    <section id="su25q1">
+      <p class="num">Summer 2025 · Question 1</p>
+      <h2>Daily calorie tracker</h2>
+      <span class="tag">JavaScript</span>
+      <div class="question">
+      <p>Create a JavaScript application where users track their daily calorie intake. index.html: a number input for calories per meal, an "Add Calories" button, and a label for total calories and feedback. script.js: daily goal is 2000 calories. Inside a function: add the entered calories to a running total; display the total; show feedback (0-800 "You're off to a healthy start!", 801-1600 "Good progress, keep it balanced!", 1601-1999 "Almost at your limit!", 2000+ "Goal reached! Stay mindful!"); track the number of entries; if the user logs more than 10 times without reaching the goal, display "Be cautious of frequent snacking!"</p>
+      <div class="io"><table>
+        <thead><tr><th>Sample Input</th><th>Sample Output (Feedback)</th></tr></thead>
+        <tbody>
+          <tr><td>300, 500, 700</td><td>Good progress, keep it balanced!</td></tr>
+          <tr><td>1000, 800, 300</td><td>Goal reached! Stay mindful!</td></tr>
+          <tr><td>12 entries, total 1500</td><td>Be cautious of frequent snacking!</td></tr>
+        </tbody>
+      </table></div>
+      </div>
+      <h3>Solution &middot; index.html</h3>
+      <p class="filelabel">index.html</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Calorie Tracker&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- calorie input + button --&gt;
+    &lt;input type="number" id="ip"&gt;
+    &lt;button onclick="calorieCalc()"&gt;Add Calories&lt;/button&gt;
+
+    &lt;!-- output labels --&gt;
+    &lt;p id="total"&gt;&lt;/p&gt;
+    &lt;p id="message"&gt;&lt;/p&gt;
+
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <h3>Solution &middot; script.js</h3>
+      <p class="filelabel">script.js</p>
+      <pre><code>let totalCal = 0;
+let calcCnt = 0;
+
+function calorieCalc() {
+    calcCnt++;
+
+    let input = Number(document.getElementById("ip").value);
+
+    totalCal += input;
+
+    if (totalCal &gt;= 0 &amp;&amp; totalCal &lt;= 800) {
+        document.getElementById("message").innerText = "You're off to a healthy start!";
+    } else if (totalCal &gt;= 801 &amp;&amp; totalCal &lt;= 1600) {
+        document.getElementById("message").innerText = "Good progress, keep it balanced!";
+    } else if (totalCal &gt;= 1601 &amp;&amp; totalCal &lt;= 1999) {
+        document.getElementById("message").innerText = "Almost at your limit!";
+    } else {
+        document.getElementById("message").innerText = "Goal reached! Stay mindful!";
+    }
+
+    document.getElementById("total").innerText = totalCal + " calories consumed so far...";
+
+    if (totalCal &lt; 2000 &amp;&amp; calcCnt &gt; 10) {
+        document.getElementById("message").innerText = "Be cautious of frequent snacking!";
+    }
+}</code></pre>
+    </section>
+
+    <section id="su25q2">
+      <p class="num">Summer 2025 · Question 2</p>
+      <h2>Movie night screens</h2>
+      <span class="tag">PHP</span>
+      <div class="question">
+      <p>Write a PHP function that takes three integers: the total number of people attending, the seating capacity of one screen, and the ticket price per seat. Calculate how many complete screens are needed, how many empty seats remain, and the money wasted on empty seats (ticket price multiplied by the number of unused seats). Each screen has a fixed rental cost of 25,000 BDT. Display total screens booked, total empty seats, and total wasted money.</p>
+      <div class="io"><table>
+        <thead><tr><th>Attendees</th><th>Seat Capacity</th><th>Ticket Price</th><th>Total Screens</th><th>Empty Seats</th><th>Wasted Money</th></tr></thead>
+        <tbody>
+          <tr><td>150</td><td>60</td><td>500</td><td>3</td><td>30</td><td>15,000</td></tr>
+          <tr><td>280</td><td>100</td><td>400</td><td>3</td><td>20</td><td>8,000</td></tr>
+          <tr><td>320</td><td>120</td><td>350</td><td>3</td><td>40</td><td>14,000</td></tr>
+        </tbody>
+      </table></div>
+      </div>
+      <h3>Solution &middot; index.php</h3>
+      <p class="filelabel">index.php</p>
+      <pre><code>&lt;form action="" method="POST"&gt;
+    Attendees: &lt;input type="number" name="attendees"&gt;&lt;br&gt;&lt;br&gt;
+    Seat Capacity: &lt;input type="number" name="seatCapacity"&gt;&lt;br&gt;&lt;br&gt;
+    Ticket Price: &lt;input type="number" name="ticketPrice"&gt;&lt;br&gt;&lt;br&gt;
+    &lt;button name="submit"&gt;Calculate&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+    function movieNight($attendees, $seatCapacity, $ticketPrice) {
+        $totalScreens = ceil($attendees / $seatCapacity);
+        $totalSeats = $totalScreens * $seatCapacity;
+        $emptySeats = $totalSeats - $attendees;
+        $wastedMoney = $ticketPrice * $emptySeats;
+
+        echo "Total Screens: " . $totalScreens . "&lt;br&gt;";
+        echo "Empty Seats: " . $emptySeats . "&lt;br&gt;";
+        echo "Wasted Money: " . $wastedMoney . "&lt;br&gt;";
+    }
+
+    if (isset($_POST['submit'])) {
+        $attendees = (int)$_POST['attendees'];
+        $seatCapacity = (int)$_POST['seatCapacity'];
+        $ticketPrice = (int)$_POST['ticketPrice'];
+
+        movieNight($attendees, $seatCapacity, $ticketPrice);
+    }
+?&gt;</code></pre>
+    </section>
+
+    <section id="su25q3">
+      <p class="num">Summer 2025 · Question 3</p>
+      <h2>Sales data (sundarban)</h2>
+      <span class="tag">PHP + MySQL</span>
+      <div class="question">
+      <p>Create a database 'sundarban' and table 'sales_data' (SaleID, ProductName, CategoryID, CategoryName, Quantity, Revenue). Write full PHP-MySQL code:</p>
+      <ul>
+        <li>Display the total revenue per category from the database.</li>
+        <li>If a product's revenue is below 40,000 BDT, update its category to "Low Performing".</li>
+        <li>For all products generating more than 70,000 BDT, add a 10% bonus revenue to their total.</li>
+        <li>Display each product's name with its category name and a label "Top Seller" if its revenue is above the average revenue of its own category, otherwise "Regular Seller".</li>
+      </ul>
+      </div>
+      <h3>Solution &middot; setup.sql</h3>
+      <p class="filelabel">setup.sql</p>
+      <pre><code>CREATE DATABASE IF NOT EXISTS sundarban;
+USE sundarban;
+
+CREATE TABLE sales_data (
+    SaleID INT PRIMARY KEY,
+    ProductName VARCHAR(50),
+    CategoryID INT,
+    CategoryName VARCHAR(50),
+    Quantity INT,
+    Revenue INT
+);
+
+INSERT INTO sales_data VALUES
+(1, 'Laptop', 301, 'Electronics', 5, 350000),
+(2, 'Mouse', 301, 'Electronics', 15, 45000),
+(3, 'Chair', 302, 'Furniture', 8, 64000),
+(4, 'Desk', 302, 'Furniture', 6, 72000),
+(5, 'Bottle', 303, 'Accessories', 20, 30000),
+(6, 'Pen', 303, 'Accessories', 25, 20000);</code></pre>
+      <h3>Solution &middot; solution.php</h3>
+      <p class="filelabel">solution.php</p>
+      <pre><code>&lt;?php
+    $server = "localhost";
+    $user = "root";
+    $password = "";
+    $dbname = "sundarban";
+    $port = 3306;
+
+    $conn = new mysqli($server, $user, $password, $dbname, $port);
+
+    if ($conn-&gt;connect_error) {
+        die("Connection failed: " . $conn-&gt;connect_error);
+    }
+
+    // 1) total revenue per category
+    $sql1 = "SELECT CategoryName, SUM(Revenue) AS total_revenue
+             FROM sales_data
+             GROUP BY CategoryName";
+    $result1 = $conn-&gt;query($sql1);
+    echo "1) Total revenue per category:&lt;br&gt;";
+    while ($row = $result1-&gt;fetch_assoc()) {
+        echo $row["CategoryName"] . " - " . $row["total_revenue"] . "&lt;br&gt;";
+    }
+
+    // 2) revenue below 40000 -&gt; category becomes Low Performing
+    $sql2 = "UPDATE sales_data
+             SET CategoryName = 'Low Performing'
+             WHERE Revenue &lt; 40000";
+    if ($conn-&gt;query($sql2) === TRUE) {
+        echo "&lt;br&gt;2) Low performing products updated.&lt;br&gt;";
+    } else {
+        echo "Error: " . $conn-&gt;error;
+    }
+
+    // 3) revenue above 70000 -&gt; add 10% bonus
+    $sql3 = "UPDATE sales_data
+             SET Revenue = Revenue * 1.10
+             WHERE Revenue &gt; 70000";
+    if ($conn-&gt;query($sql3) === TRUE) {
+        echo "3) Bonus revenue added.&lt;br&gt;";
+    } else {
+        echo "Error: " . $conn-&gt;error;
+    }
+
+    // 4) label Top Seller / Regular Seller vs own category average
+    $sql4 = "SELECT ProductName, CategoryName,
+                    CASE WHEN Revenue &gt; (
+                             SELECT AVG(Revenue) FROM sales_data s2
+                             WHERE s2.CategoryName = s1.CategoryName)
+                         THEN 'Top Seller'
+                         ELSE 'Regular Seller'
+                    END AS label
+             FROM sales_data s1";
+    $result4 = $conn-&gt;query($sql4);
+    echo "&lt;br&gt;4) Product labels:&lt;br&gt;";
+    while ($row = $result4-&gt;fetch_assoc()) {
+        echo $row["ProductName"] . " (" . $row["CategoryName"] . ") - " . $row["label"] . "&lt;br&gt;";
+    }
+
+    $conn-&gt;close();
+?&gt;</code></pre>
+    </section>
+
+    <section id="fa25q1">
+      <p class="num">Fall 2025 · Question 1</p>
+      <h2>Best two CT marks</h2>
+      <span class="tag">PHP</span>
+      <div class="question">
+      <p>Write a PHP program that takes from an HTML form three CT marks, a midterm mark, and a final exam mark. Select the best two CT marks out of the three, then compute the total marks by adding the best two CT total with the midterm and final exam marks. Display the status as 'Passed' if the total marks &gt; 54, otherwise 'Failed'. (Demo: CT 12, 15, 14, midterm 22, final 32 -&gt; Best two CT's total: 29, Total Marks = 83, Status: Passed.)</p>
+      </div>
+      <h3>Solution &middot; index.php</h3>
+      <p class="filelabel">index.php</p>
+      <pre><code>&lt;form action="" method="POST"&gt;
+    CT 1: &lt;input type="number" name="ct1"&gt;&lt;br&gt;
+    CT 2: &lt;input type="number" name="ct2"&gt;&lt;br&gt;
+    CT 3: &lt;input type="number" name="ct3"&gt;&lt;br&gt;
+    Midterm Marks: &lt;input type="number" name="midterm"&gt;&lt;br&gt;
+    Final Marks: &lt;input type="number" name="final"&gt;&lt;br&gt;
+    &lt;button name="submit"&gt;Calculate Total&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+    if (isset($_POST['submit'])) {
+        $ct1 = (int)$_POST['ct1'];
+        $ct2 = (int)$_POST['ct2'];
+        $ct3 = (int)$_POST['ct3'];
+        $midterm = (int)$_POST['midterm'];
+        $final = (int)$_POST['final'];
+
+        // best two CT marks = sum of all three minus the smallest
+        $smallest = min($ct1, $ct2, $ct3);
+        $bestTwoTotal = ($ct1 + $ct2 + $ct3) - $smallest;
+
+        $totalMarks = $bestTwoTotal + $midterm + $final;
+
+        echo "Best two CT's total: " . $bestTwoTotal . "&lt;br&gt;";
+        echo "Midterm marks: " . $midterm . "&lt;br&gt;";
+        echo "Final marks: " . $final . "&lt;br&gt;";
+        echo "Total Marks = " . $totalMarks . "&lt;br&gt;";
+
+        if ($totalMarks &gt; 54) {
+            echo "Status: Passed";
+        } else {
+            echo "Status: Failed";
+        }
+    }
+?&gt;</code></pre>
+    </section>
+
+    <section id="fa25q2">
+      <p class="num">Fall 2025 · Question 2</p>
+      <h2>Event-planning sales</h2>
+      <span class="tag">PHP</span>
+      <div class="question">
+      <p>Write a PHP program that takes three inputs: number of items sold per day, number of days the sale runs, and target number of items. Calculate the total items sold (items per day x days). Classify the performance: Excellent (500 or more), Good (300 or more, less than 500), Average (150 or more, less than 300), Poor (less than 150). Compare the total with the target and display the total items sold, the performance category, the target value, and whether the sales are above, below, or exactly at the target, along with the difference.</p>
+      <div class="io"><table>
+        <thead><tr><th>Items/Day</th><th>Days</th><th>Target</th><th>Total</th><th>Performance</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>25</td><td>12</td><td>300</td><td>300</td><td>Good</td><td>Target met exactly (0 difference)</td></tr>
+          <tr><td>40</td><td>10</td><td>350</td><td>400</td><td>Excellent</td><td>Above target by 50 items</td></tr>
+          <tr><td>15</td><td>10</td><td>200</td><td>150</td><td>Average</td><td>Below target by 50 items</td></tr>
+          <tr><td>8</td><td>10</td><td>120</td><td>80</td><td>Poor</td><td>Below target by 40 items</td></tr>
+        </tbody>
+      </table></div>
+      </div>
+      <h3>Solution &middot; index.php</h3>
+      <p class="filelabel">index.php</p>
+      <pre><code>&lt;form action="" method="POST"&gt;
+    Items Sold per Day: &lt;input type="number" name="itemsPerDay"&gt;&lt;br&gt;
+    Number of Days: &lt;input type="number" name="days"&gt;&lt;br&gt;
+    Target Items: &lt;input type="number" name="target"&gt;&lt;br&gt;
+    &lt;button name="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+    if (isset($_POST['submit'])) {
+        $itemsPerDay = (int)$_POST['itemsPerDay'];
+        $days = (int)$_POST['days'];
+        $target = (int)$_POST['target'];
+
+        $totalSold = $itemsPerDay * $days;
+
+        // performance category
+        $performance = "";
+        if ($totalSold &gt;= 500) {
+            $performance = "Excellent";
+        } else if ($totalSold &gt;= 300) {
+            $performance = "Good";
+        } else if ($totalSold &gt;= 150) {
+            $performance = "Average";
+        } else {
+            $performance = "Poor";
+        }
+
+        echo "Total Items Sold: " . $totalSold . "&lt;br&gt;";
+        echo "Performance: " . $performance . "&lt;br&gt;";
+        echo "Target: " . $target . "&lt;br&gt;";
+
+        // compare with target
+        if ($totalSold == $target) {
+            echo "Result: Target met exactly (0 difference)";
+        } else if ($totalSold &gt; $target) {
+            echo "Result: Above target by " . ($totalSold - $target) . " items";
+        } else {
+            echo "Result: Below target by " . ($target - $totalSold) . " items";
+        }
+    }
+?&gt;</code></pre>
+    </section>
+
+    <section id="fa25q3">
+      <p class="num">Fall 2025 · Question 3</p>
+      <h2>Library loans (book_loans)</h2>
+      <span class="tag">PHP + MySQL</span>
+      <div class="question">
+      <p>Create a database 'campus_library' and table 'book_loans' (LoanID, StudentName, BookTitle, DaysOverdue, PenaltyFee, Status). Answer the following queries:</p>
+      <ul>
+        <li>Show the total number of books for each Status (Returned, Overdue, Lost), but only include statuses that have more than 1 entry.</li>
+        <li>For any student with a Status of 'Overdue' and DaysOverdue less than 7, change their Status to 'Grace Period' and set PenaltyFee to 0.</li>
+        <li>For students with a PenaltyFee greater than 20.00, increase their fee by 10% as a processing charge, but only if the final fee does not exceed 50.00.</li>
+        <li>Display each BookTitle and the total PenaltyFee for that book, sorted so the book generating the most money appears at the top.</li>
+      </ul>
+      </div>
+      <h3>Solution &middot; setup.sql</h3>
+      <p class="filelabel">setup.sql</p>
+      <pre><code>CREATE DATABASE IF NOT EXISTS campus_library;
+USE campus_library;
+
+CREATE TABLE book_loans (
+    LoanID INT PRIMARY KEY,
+    StudentName VARCHAR(50),
+    BookTitle VARCHAR(50),
+    DaysOverdue INT,
+    PenaltyFee DECIMAL(10,2),
+    Status VARCHAR(20)
+);
+
+INSERT INTO book_loans VALUES
+(101, 'Abdul', 'Data Structures', 0, 0.00, 'Returned'),
+(102, 'Jabbar', 'Operating Systems', 12, 24.00, 'Overdue'),
+(103, 'Barkat', 'Discrete Math', 5, 10.00, 'Overdue'),
+(104, 'Rahim', 'Linear Algebra', 2, 4.00, 'Overdue'),
+(105, 'Karim', 'Data Structures', 15, 30.00, 'Lost'),
+(106, 'Fahim', 'Operating Systems', 0, 0.00, 'Returned');</code></pre>
+      <h3>Solution &middot; solution.php</h3>
+      <p class="filelabel">solution.php</p>
+      <pre><code>&lt;?php
+    $server = "localhost";
+    $user = "root";
+    $password = "";
+    $dbname = "campus_library";
+    $port = 3306;
+
+    $conn = new mysqli($server, $user, $password, $dbname, $port);
+
+    if ($conn-&gt;connect_error) {
+        die("Connection failed: " . $conn-&gt;connect_error);
+    }
+
+    // 1) count per Status, only statuses with more than 1 entry
+    $sql1 = "SELECT Status, COUNT(*) AS total
+             FROM book_loans
+             GROUP BY Status
+             HAVING COUNT(*) &gt; 1";
+    $result1 = $conn-&gt;query($sql1);
+    echo "1) Books per status (more than 1 entry):&lt;br&gt;";
+    while ($row = $result1-&gt;fetch_assoc()) {
+        echo $row["Status"] . " - " . $row["total"] . "&lt;br&gt;";
+    }
+
+    // 2) Overdue and DaysOverdue &lt; 7 -&gt; Grace Period, fee 0
+    $sql2 = "UPDATE book_loans
+             SET Status = 'Grace Period', PenaltyFee = 0
+             WHERE Status = 'Overdue' AND DaysOverdue &lt; 7";
+    if ($conn-&gt;query($sql2) === TRUE) {
+        echo "&lt;br&gt;2) Grace Period applied.&lt;br&gt;";
+    } else {
+        echo "Error: " . $conn-&gt;error;
+    }
+
+    // 3) PenaltyFee &gt; 20 -&gt; add 10%, only if final fee &lt;= 50
+    $sql3 = "UPDATE book_loans
+             SET PenaltyFee = PenaltyFee * 1.10
+             WHERE PenaltyFee &gt; 20.00 AND PenaltyFee * 1.10 &lt;= 50.00";
+    if ($conn-&gt;query($sql3) === TRUE) {
+        echo "3) Processing charge added.&lt;br&gt;";
+    } else {
+        echo "Error: " . $conn-&gt;error;
+    }
+
+    // 4) total penalty fee per book, most money first
+    $sql4 = "SELECT BookTitle, SUM(PenaltyFee) AS total_fee
+             FROM book_loans
+             GROUP BY BookTitle
+             ORDER BY total_fee DESC";
+    $result4 = $conn-&gt;query($sql4);
+    echo "&lt;br&gt;4) Total penalty fee per book:&lt;br&gt;";
+    while ($row = $result4-&gt;fetch_assoc()) {
+        echo $row["BookTitle"] . " - " . $row["total_fee"] . "&lt;br&gt;";
+    }
+
+    $conn-&gt;close();
+?&gt;</code></pre>
+    </section>
+
+    <footer class="end">
+      <p>Sixteen questions across Summer 2024, Fall 2024, Spring 2025, Summer 2025 and Fall 2025. Solutions are study answers; open in a browser for the index, print to PDF for a paper copy.</p>
+    </footer>
+  </main>
+</div>
+<script>
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+    if(!links.length) return;
+    var map={}; links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+    var seen={};
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ seen[en.target.id]=en.isIntersecting; });
+      var cur=null; for(var id in map){ if(seen[id]){ cur=id; break; } }
+      if(cur){ links.forEach(function(l){ l.classList.remove('active'); }); if(map[cur]) map[cur].classList.add('active'); }
+    }, { rootMargin:'-6% 0px -84% 0px', threshold:0 });
+    Object.keys(map).forEach(function(id){ var el=document.getElementById(id); if(el) obs.observe(el); });
+  })();
+</script>
+</body>
+</html>
