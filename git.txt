@@ -1,0 +1,73 @@
+====================================================================
+GIT & GITHUB COMMANDS CHEAT SHEET (ONE-LINE SUMMARY)
+====================================================================
+
+[1. SETUP & CONFIGURATION]
+git --version                               -> Checks if Git is properly installed and displays its current version.
+git config --global user.name "[name]"      -> Sets the author name attached to all your local commit transactions.
+git config --global user.email "[email]"    -> Sets the author email attached to all your local commit transactions.
+git config --global color.ui auto           -> Enables helpful colorization for Git command-line output.
+git config --list                           -> Lists and verifies all your current Git configuration settings.
+ssh-keygen -t ed25519 -C "[email]"          -> Generates an SSH key pair to securely connect with your GitHub account without passwords.
+ssh -T git@github.com                       -> Tests and verifies your SSH connection to GitHub.
+
+[2. CREATING & CLONING REPOSITORIES]
+git init                                    -> Initializes the current folder as a new local Git repository by creating a hidden .git directory.
+git clone [url]                             -> Downloads an existing remote repository (including all files, branches, and commit history) to your PC.
+
+[3. STAGING & COMMITTING CHANGES]
+git status                                  -> Shows the current state of your working directory, staged files, and untracked files.
+git add [file]                              -> Stages a specific file in preparation for the next commit.
+git add [folder]/                           -> Stages all changes inside a specific directory.
+git add .                                   -> Stages all modified and new files in the current project directory at once.
+git commit -m "[message]"                   -> Permanently saves staged snapshots into the local version history with a descriptive message.
+git commit -am "[message]"                  -> Automatically stages all tracked modified files and commits them in a single step.
+
+[4. INSPECTING HISTORY & DIFFERENCES]
+git log                                     -> Displays the full commit version history for the current branch.
+git log --oneline                           -> Displays a compact, single-line summary of each commit in the history.
+git log --graph --oneline                   -> Visualizes the branch and merge commit history as a text-based graph.
+git log --follow [file]                     -> Lists the complete version history of a single file, even across renames.
+git show [commit]                           -> Outputs the metadata and exact content changes of a specific commit.
+git diff                                    -> Shows unstaged line-by-line differences between your working directory and the staging area.
+git diff --staged                           -> Shows line-by-line differences between your staged files and the last commit.
+git diff [branch-1]...[branch-2]            -> Shows content differences between two specified branches.
+
+[5. UNDOING, RESTORING & REVERTING]
+git restore [file]                          -> Discards uncommitted changes in a working directory file and restores it to the last commit.
+git restore --staged [file]                 -> Unstages a file from the staging area while keeping your working directory edits intact.
+git checkout [commit]                       -> Temporarily switches HEAD to view the project state at a specific older commit.
+git revert [commit]                         -> Safely undoes a previous commit by creating a brand-new inverse commit (recommended for shared branches).
+git reset --soft HEAD~1                     -> Undoes the most recent commit while keeping all changes in the staging area.
+git reset --hard [commit/HEAD~1]            -> Permanently resets the project to a target commit and deletes all subsequent commits and changes.
+
+[6. BRANCHING & MERGING]
+git branch                                  -> Lists all local branches in your repository and highlights the current branch.
+git branch -a                               -> Lists all local as well as remote-tracking branches.
+git branch [branch-name]                    -> Creates a new branch pointing to the current commit without switching to it.
+git checkout [branch-name]                  -> Switches to the specified branch and updates the working directory (classic command).
+git switch [branch-name]                    -> Switches to the specified branch (modern alternative to checkout).
+git switch -c [branch-name]                 -> Creates a new branch and immediately switches to it in one command.
+git merge [branch]                          -> Combines the specified branch's history into your currently active branch.
+git branch -d [branch-name]                 -> Safely deletes a local branch after its changes have been merged.
+git branch -D [branch-name]                 -> Force-deletes a local branch even if it contains unmerged changes.
+
+[7. REMOTE REPOSITORIES & SYNCING (GITHUB)]
+git remote add origin [url]                 -> Connects your local repository to a remote GitHub repository named 'origin'.
+git remote add upstream [url]               -> Connects a forked local repository to the original source repository as 'upstream'.
+git remote -v                               -> Lists all connected remote repositories along with their fetch and push URLs.
+git push -u origin [branch]                 -> Uploads local branch commits to GitHub and sets up tracking for future pushes.
+git push                                    -> Uploads new local commits to the linked remote branch on GitHub.
+git push --force                            -> Overwrites remote branch history with your local history (never use on main).
+git fetch                                   -> Downloads new commits and history from remote branches without merging them into local files.
+git pull                                    -> Downloads new remote commits and immediately merges them into your current local branch (fetch + merge).
+
+[8. ADVANCED INDUSTRY WORKFLOWS (STASH, REBASE, CHERRY-PICK)]
+git stash                                   -> Temporarily saves uncommitted working changes so you can switch branches cleanly.
+git stash push -m "[message]"               -> Temporarily stashes uncommitted changes with a custom descriptive label.
+git stash list                              -> Displays a list of all currently saved stashes.
+git stash pop                               -> Re-applies the most recent stash to your working directory and removes it from the stash list.
+git stash apply                             -> Re-applies the most recent stash while keeping a copy saved in the stash list.
+git stash drop                              -> Deletes a saved stash without applying its changes.
+git rebase [branch]                         -> Re-applies your current branch commits on top of another branch tip for a clean linear history.
+git cherry-pick [commit]                    -> Copies a single specific commit from another branch and applies it to your current branch.
